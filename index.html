@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Lets the CSS know JavaScript is running, so scroll animations only hide content when JS can reveal it -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- =========================================================
+       SEO & METADATA
+       Before publishing: see README > "Before You Publish" to add
+       your final domain, canonical URL and social sharing image.
+       ========================================================= -->
+  <title>Castle Creative Solutions | Websites, Automation &amp; Digital Business Solutions</title>
+  <meta name="description" content="Castle Creative Solutions helps small businesses save time, reduce costs and operate smarter through custom websites, digital branding, AI and business automation. Founded on Christ. Built with Purpose.">
+  <meta name="theme-color" content="#295883">
+
+  <!-- CANONICAL URL: uncomment and replace with your final domain -->
+  <!-- <link rel="canonical" href="https://www.YOUR-DOMAIN.com/"> -->
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Castle Creative Solutions">
+  <meta property="og:title" content="Castle Creative Solutions | Save Time. Cut Costs. Make Profit.">
+  <meta property="og:description" content="Custom websites, digital branding, business systems, AI and automation for small businesses. Founded on Christ. Built with Purpose.">
+  <!-- SOCIAL IMAGE + URL: uncomment and use FULL absolute URLs once the site has a domain (image: 1200x630 PNG or JPG) -->
+  <!-- <meta property="og:url" content="https://www.YOUR-DOMAIN.com/"> -->
+  <!-- <meta property="og:image" content="https://www.YOUR-DOMAIN.com/assets/images/social-share.jpg"> -->
+  <!-- <meta property="og:image:alt" content="Castle Creative Solutions logo with the slogan Save Time. Cut Costs. Make Profit."> -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Castle Creative Solutions | Save Time. Cut Costs. Make Profit.">
+  <meta name="twitter:description" content="Custom websites, digital branding, business systems, AI and automation for small businesses.">
+
+  <!-- Favicon (castle rook on deep blue) -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Montserrat (headings/nav/buttons) + Prompt (body). Garet Bold loads locally from assets/fonts (see styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 (pinned) + Bootstrap Icons 1.11.3 (pinned) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Castle Creative Solutions styles (loaded last so they override Bootstrap) -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Organization structured data: verified information only.
+       Add "url", "logo" (absolute URLs) and "sameAs" (social profiles) once they exist. See README. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Castle Creative Solutions",
+    "slogan": "Save Time. Cut Costs. Make Profit.",
+    "description": "Christian-owned digital solutions company providing digital branding, website development, custom business systems, AI and automation for small businesses."
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- Skip link for keyboard and screen reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reusable castle rook symbol (traced from the brand deck). Used decoratively via <use href="#rook">. -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="rook" viewBox="64 168 616 714">
+      <path fill="currentColor" d="M80.6 871.4C72.6 867.0 71.7 861.8 72.3 822.3L72.9 785.9L77.8 781.6C82.3 777.8 84.3 777.4 99.3 777.4L115.9 777.4L115.9 746.2C115.9 718.4 116.3 714.5 119.3 709.8C121.2 706.9 137.7 688.7 156.1 669.4L189.5 634.2L189.6 509.5L189.6 384.8L148.3 353.4C125.6 336.1 106.2 320.5 105.3 318.8C104.3 317.0 103.6 289.9 103.6 254.0C103.6 186.5 103.9 184.5 113.7 180.4C117.3 178.9 134.1 178.5 172.6 178.8C239.3 179.5 234.2 177.0 235.0 209.2L235.6 231.2L295.0 231.2L295.0 212.7C295.0 191.2 297.4 183.6 305.0 180.5C308.8 178.9 327.4 178.5 375.4 178.8C455.4 179.4 448.4 176.6 449.3 209.2L449.9 231.2L509.3 231.2L509.3 211.7C509.3 189.9 511.3 183.8 519.4 180.4C523.0 178.9 539.8 178.5 578.3 178.8C631.7 179.3 632.2 179.4 636.2 183.3C640.2 187.3 640.2 187.4 640.7 251.6C641.1 304.7 640.7 316.5 638.7 319.6C637.3 321.7 617.9 337.2 595.6 354.1L555.0 384.8L555.0 634.2L590.3 672.0C609.8 692.7 626.4 711.5 627.2 713.8C628.1 716.1 628.8 731.2 628.8 747.5L628.8 777.1L646.3 777.7C672.9 778.6 671.8 776.6 671.8 825.7C671.8 864.4 671.7 865.2 667.8 869.1L663.8 873.1L374.5 873.5C127.0 873.8 84.5 873.5 80.6 871.4Z"/>
+    </symbol>
+  </svg>
+
+  <!-- =========================================================
+       1. NAVIGATION
+       ========================================================= -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark site-nav" id="siteNav" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <img src="assets/images/logo-light.svg" alt="Castle Creative Solutions home" width="185" height="66" class="site-nav__logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+            <li class="nav-item"><a class="nav-link" href="#work">Our Work</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-3 mt-3 mt-lg-0"><a class="btn btn-cyan btn-sm-nav" href="#contact">Let's Talk</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         2. HERO
+         ========================================================= -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <!-- Large, low-opacity rook in the background (decorative) -->
+      <svg class="hero__rook-bg" aria-hidden="true" focusable="false"><use href="#rook"></use></svg>
+
+      <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7">
+            <p class="hero__eyebrow">Your Business. Reimagined.</p>
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__line"><span class="hero__verb">Save</span> <span class="hero__noun">Time.</span></span>
+              <span class="hero__line"><span class="hero__verb">Cut</span> <span class="hero__noun">Costs.</span></span>
+              <span class="hero__line"><span class="hero__verb">Make</span> <span class="hero__noun">Profit.</span></span>
+            </h1>
+            <p class="hero__lead">Custom digital solutions built around your business. From modern websites to intelligent automation, we simplify the way you work.</p>
+            <div class="hero__actions">
+              <a class="btn btn-cyan btn-lg" href="#contact">Let's Build Something</a>
+              <a class="btn btn-outline-light-brand btn-lg" href="#solutions">Explore Our Solutions</a>
+            </div>
+          </div>
+
+          <!-- Desktop-only illustration built with CSS: website, workflow and dashboard "cards" around the rook -->
+          <div class="col-lg-5 d-none d-lg-block" aria-hidden="true">
+            <div class="hero-visual">
+              <div class="hero-visual__frame">
+                <div class="hv-window">
+                  <div class="hv-window__bar"><span></span><span></span><span></span></div>
+                  <div class="hv-window__body">
+                    <div class="hv-line hv-line--lg"></div>
+                    <div class="hv-line hv-line--md"></div>
+                    <div class="hv-line hv-line--sm"></div>
+                    <div class="hv-btn"></div>
+                  </div>
+                </div>
+                <svg class="hero-visual__rook"><use href="#rook"></use></svg>
+                <div class="hv-card hv-card--flow">
+                  <span class="hv-node"><i class="bi bi-envelope"></i></span>
+                  <span class="hv-link"></span>
+                  <span class="hv-node"><i class="bi bi-gear"></i></span>
+                  <span class="hv-link"></span>
+                  <span class="hv-node hv-node--done"><i class="bi bi-check-lg"></i></span>
+                </div>
+                <div class="hv-card hv-card--bars">
+                  <span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:52%"></span><span style="--h:78%"></span><span style="--h:92%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. OUR PURPOSE
+         ========================================================= -->
+    <section class="section section--offwhite" id="purpose" aria-labelledby="purpose-title">
+      <div class="container">
+        <div class="row gy-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <p class="eyebrow">More Than Just a Website</p>
+            <h2 class="section-title" id="purpose-title">Your Business Deserves Better Solutions.</h2>
+          </div>
+          <div class="col-lg-6 reveal">
+            <p class="lead-strong">Running a business is hard enough. Your technology shouldn't make it harder.</p>
+            <p>At Castle Creative Solutions, we combine creative design, modern technology and intelligent automation to build digital solutions around the unique needs of your business.</p>
+            <p>Whether you need a stronger online presence, a more functional website or a custom system that simplifies your daily operations, we help you move forward with purpose.</p>
+          </div>
+        </div>
+        <blockquote class="statement reveal">
+          <p>We don't just build websites. <span>We build solutions.</span></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. OUR SOLUTIONS
+         Each "Let's explore" link uses data-service to preselect the
+         matching option in the contact form dropdown.
+         ========================================================= -->
+    <section class="section section--white" id="solutions" aria-labelledby="solutions-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What We Do</p>
+          <h2 class="section-title" id="solutions-title">Built Around Your Business.</h2>
+          <p class="section-intro">Every business is different. That's why we create personalized digital solutions instead of forcing businesses into one-size-fits-all systems.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Solution 01 -->
+          <div class="col-md-6 reveal">
+            <article class="service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><i class="bi bi-palette"></i></span>
+                <span class="service-card__num" aria-hidden="true">01</span>
+              </div>
+              <h3 class="service-card__title">Digital Identity</h3>
+              <p>Build a modern, recognizable and cohesive digital identity that reflects who you are and where your business is going.</p>
+              <ul class="check-list">
+                <li>Logo creation and redesign</li>
+                <li>Digital brand identity</li>
+                <li>Brand colorways and typography</li>
+                <li>Complete online rebranding</li>
+                <li>Social media profile redesign</li>
+                <li>Digital brand guidelines</li>
+                <li>Online presence optimization</li>
+              </ul>
+              <a class="text-cta" href="#contact" data-service="Digital Identity &amp; Rebranding">Let's Explore Your Solution <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden"> (Digital Identity)</span></a>
+            </article>
+          </div>
+
+          <!-- Solution 02 -->
+          <div class="col-md-6 reveal">
+            <article class="service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><i class="bi bi-laptop"></i></span>
+                <span class="service-card__num" aria-hidden="true">02</span>
+              </div>
+              <h3 class="service-card__title">Web Solutions</h3>
+              <p>More than a beautiful website. We build professional digital experiences designed to connect with customers and support your business.</p>
+              <ul class="check-list">
+                <li>Custom website development</li>
+                <li>Website redesign</li>
+                <li>Mobile-responsive websites</li>
+                <li>Online scheduling and booking</li>
+                <li>Customer inquiry and estimate forms</li>
+                <li>Payment and invoicing integrations</li>
+                <li>Basic search engine optimization</li>
+              </ul>
+              <a class="text-cta" href="#contact" data-service="Website Development">Let's Explore Your Solution <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden"> (Web Solutions)</span></a>
+            </article>
+          </div>
+
+          <!-- Solution 03 -->
+          <div class="col-md-6 reveal">
+            <article class="service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                <span class="service-card__num" aria-hidden="true">03</span>
+              </div>
+              <h3 class="service-card__title">Custom Business Solutions</h3>
+              <p>Personalized digital systems designed to simplify your operations, reduce unnecessary work and give you more control over your business.</p>
+              <ul class="check-list">
+                <li>Custom employee portals</li>
+                <li>Digital training platforms</li>
+                <li>Employee onboarding systems</li>
+                <li>Business management dashboards</li>
+                <li>Digital checklists and procedures</li>
+                <li>Customer management systems</li>
+                <li>Custom web-based business tools</li>
+              </ul>
+              <a class="text-cta" href="#contact" data-service="Custom Business Solutions">Let's Explore Your Solution <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden"> (Custom Business Solutions)</span></a>
+            </article>
+          </div>
+
+          <!-- Solution 04 -->
+          <div class="col-md-6 reveal">
+            <article class="service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                <span class="service-card__num" aria-hidden="true">04</span>
+              </div>
+              <h3 class="service-card__title">AI &amp; Automation</h3>
+              <p>Put modern technology to work for your business by automating repetitive tasks and implementing practical AI-powered solutions.</p>
+              <ul class="check-list">
+                <li>Business workflow automation</li>
+                <li>Automated appointment scheduling</li>
+                <li>Automated customer follow-ups</li>
+                <li>AI implementation</li>
+                <li>Estimate and invoicing workflows</li>
+                <li>Software integrations</li>
+                <li>Automated customer communications</li>
+              </ul>
+              <a class="text-cta" href="#contact" data-service="AI &amp; Automation">Let's Explore Your Solution <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden"> (AI &amp; Automation)</span></a>
+            </article>
+          </div>
+        </div>
+
+        <p class="solutions-note reveal"><i class="bi bi-info-circle" aria-hidden="true"></i> Every project is tailored. We recommend only the capabilities your business actually needs.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BUSINESS BENEFITS
+         ========================================================= -->
+    <section class="section section--cyan benefits" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="benefits-title">How we help your business</h2>
+        <div class="row gx-4 gx-lg-5 gy-5">
+          <div class="col-md-4 reveal">
+            <div class="benefit">
+              <i class="bi bi-stopwatch benefit__icon" aria-hidden="true"></i>
+              <h3 class="benefit__title"><span>Save</span> Time.</h3>
+              <p>Spend less time managing repetitive tasks, outdated systems and manual processes. Focus more on running your business.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="benefit">
+              <i class="bi bi-sliders benefit__icon" aria-hidden="true"></i>
+              <h3 class="benefit__title"><span>Cut</span> Costs.</h3>
+              <p>Identify unnecessary software expenses, simplify workflows and build technology around what your business actually needs.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="benefit">
+              <i class="bi bi-graph-up-arrow benefit__icon" aria-hidden="true"></i>
+              <h3 class="benefit__title"><span>Make</span> Profit.</h3>
+              <p>Create better customer experiences, improve efficiency and build a stronger foundation for business growth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. FEATURED WORK
+         To add a project: copy one <div class="col-lg-4 ..."> block below.
+         To use a real screenshot: replace the .preview-placeholder <div>
+         with the commented <img> example inside each card.
+         ========================================================= -->
+    <section class="section section--offwhite" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Work</p>
+          <h2 class="section-title" id="work-title">Real Businesses. Real Solutions.</h2>
+          <p class="section-intro">Explore how creative design and practical technology can work together to solve everyday business challenges.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- PROJECT 01: Chop It Up -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="work-card">
+              <figure class="work-card__media">
+                <!-- REPLACE WITH SCREENSHOT:
+                <img src="assets/images/portfolio/chop-it-up.webp" alt="Chop It Up website homepage" width="1200" height="800" loading="lazy">
+                -->
+                <div class="preview-placeholder" role="img" aria-label="Website preview placeholder for Chop It Up">
+                  <div class="preview-placeholder__bar"><span></span><span></span><span></span></div>
+                  <div class="preview-placeholder__body">
+                    <span class="pp-hero"></span><span class="pp-row"></span><span class="pp-row pp-row--short"></span>
+                    <span class="pp-grid"><span></span><span></span><span></span></span>
+                  </div>
+                  <span class="preview-placeholder__label">Project preview coming soon</span>
+                </div>
+              </figure>
+              <div class="work-card__body">
+                <p class="work-card__cat">Digital Branding &amp; Web Solutions</p>
+                <h3 class="work-card__title">Chop It Up</h3>
+                <p>A cohesive digital brand identity and online presence for a locally owned deli and catering business.</p>
+                <ul class="tag-list" aria-label="Project focus areas">
+                  <li>Brand identity</li><li>Website design</li><li>Digital customer experience</li><li>Catering information</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 02: Chop It Up Team Portal -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="work-card">
+              <figure class="work-card__media">
+                <!-- REPLACE WITH SCREENSHOT (do not show private employee information):
+                <img src="assets/images/portfolio/chop-it-up-portal.webp" alt="Chop It Up team portal dashboard" width="1200" height="800" loading="lazy">
+                -->
+                <div class="preview-placeholder preview-placeholder--app" role="img" aria-label="Team portal preview placeholder for Chop It Up">
+                  <div class="preview-placeholder__bar"><span></span><span></span><span></span></div>
+                  <div class="preview-placeholder__body preview-placeholder__body--split">
+                    <span class="pp-side"></span>
+                    <span class="pp-main"><span class="pp-row"></span><span class="pp-tiles"><span></span><span></span><span></span><span></span></span></span>
+                  </div>
+                  <span class="preview-placeholder__label">Project preview coming soon</span>
+                </div>
+              </figure>
+              <div class="work-card__body">
+                <p class="work-card__cat">Custom Business Solutions</p>
+                <h3 class="work-card__title">Chop It Up Team Portal</h3>
+                <p>A personalized digital employee platform designed to organize important business information and simplify daily restaurant operations.</p>
+                <ul class="tag-list" aria-label="Project focus areas">
+                  <li>Recipe library</li><li>Training resources</li><li>Standard operating procedures</li><li>Digital checklists</li><li>Centralized team information</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- PROJECT 03: Custom Wedding Website -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="work-card">
+              <figure class="work-card__media">
+                <!-- REPLACE WITH SCREENSHOT (remove names, dates, addresses and other personal details):
+                <img src="assets/images/portfolio/wedding-website.webp" alt="Custom wedding website on a mobile phone" width="1200" height="800" loading="lazy">
+                -->
+                <div class="preview-placeholder preview-placeholder--event" role="img" aria-label="Website preview placeholder for a custom wedding website">
+                  <div class="preview-placeholder__bar"><span></span><span></span><span></span></div>
+                  <div class="preview-placeholder__body preview-placeholder__body--center">
+                    <span class="pp-mono"></span><span class="pp-row pp-row--center"></span><span class="pp-row pp-row--short pp-row--center"></span>
+                    <span class="pp-grid"><span></span><span></span><span></span></span>
+                  </div>
+                  <span class="preview-placeholder__label">Project preview coming soon</span>
+                </div>
+              </figure>
+              <div class="work-card__body">
+                <p class="work-card__cat">Custom Website Development</p>
+                <h3 class="work-card__title">Custom Wedding Website</h3>
+                <p>A personalized digital wedding experience designed to bring important event information together in one cohesive online destination.</p>
+                <ul class="tag-list" aria-label="Project focus areas">
+                  <li>Personalized branding</li><li>Mobile-responsive design</li><li>Event information</li><li>Guest experience</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <!-- ADD NEW PROJECTS ABOVE THIS LINE -->
+        </div>
+
+        <div class="work-cta reveal">
+          <p class="work-cta__text">Your Business Could Be Next.</p>
+          <a class="btn btn-blue btn-lg" href="#contact">Let's Build Something</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. OUR PROCESS
+         ========================================================= -->
+    <section class="section section--white" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How We Work</p>
+          <h2 class="section-title" id="process-title">From Problem to Solution.</h2>
+        </div>
+        <ol class="process">
+          <li class="process__step reveal">
+            <span class="process__num" aria-hidden="true">01</span>
+            <h3 class="process__title">Discover</h3>
+            <p>We start by understanding your business, your goals, your current systems and the challenges you're facing.</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__num" aria-hidden="true">02</span>
+            <h3 class="process__title">Strategize</h3>
+            <p>We identify opportunities for improvement and develop a personalized digital solution built around your needs.</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__num" aria-hidden="true">03</span>
+            <h3 class="process__title">Build</h3>
+            <p>We design, develop and test your solution with a focus on functionality, quality and user experience.</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__num" aria-hidden="true">04</span>
+            <h3 class="process__title">Support</h3>
+            <p>We help you launch confidently and offer ongoing support to keep your digital solutions running smoothly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CASTLE CARE
+         ========================================================= -->
+    <section class="section section--offwhite castle-care" id="castle-care" aria-labelledby="care-title">
+      <div class="container">
+        <div class="row gy-5 align-items-center">
+          <div class="col-lg-5 reveal">
+            <p class="eyebrow">Ongoing Support</p>
+            <h2 class="section-title" id="care-title">Built to Last. Supported to Grow.</h2>
+            <p class="lead-strong">Your business doesn't stop evolving when your website launches. Neither should your technology.</p>
+            <p><strong>Castle Care</strong> provides ongoing maintenance, updates and technical support to help keep your digital solutions reliable, functional and aligned with your business.</p>
+            <p>Every Castle Care plan is tailored to your individual project and business, so you get the support that fits how you actually work.</p>
+            <a class="btn btn-blue btn-lg mt-2" href="#contact" data-service="Castle Care &amp; Ongoing Support">Explore Ongoing Support</a>
+          </div>
+          <div class="col-lg-7 reveal">
+            <!-- Deep blue "keep" panel with a battlement (castle wall) top edge -->
+            <div class="care-panel">
+              <svg class="care-panel__rook" aria-hidden="true" focusable="false"><use href="#rook"></use></svg>
+              <p class="care-panel__label">Castle Care may include</p>
+              <ul class="care-list">
+                <li><i class="bi bi-tools" aria-hidden="true"></i> Website maintenance</li>
+                <li><i class="bi bi-pencil-square" aria-hidden="true"></i> Content updates</li>
+                <li><i class="bi bi-headset" aria-hidden="true"></i> Technical support</li>
+                <li><i class="bi bi-hdd-network" aria-hidden="true"></i> Hosting management</li>
+                <li><i class="bi bi-activity" aria-hidden="true"></i> Website monitoring</li>
+                <li><i class="bi bi-shield-check" aria-hidden="true"></i> Security maintenance</li>
+                <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Automation monitoring</li>
+                <li><i class="bi bi-plug" aria-hidden="true"></i> Software integration support</li>
+                <li><i class="bi bi-wrench-adjustable" aria-hidden="true"></i> Custom system maintenance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. OUR CHRISTIAN FOUNDATION / ABOUT
+         Scripture quoted from the ESV (attribution in the footer).
+         ========================================================= -->
+    <section class="section section--blue foundation" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="row gy-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <p class="eyebrow eyebrow--light">Our Foundation</p>
+            <h2 class="section-title section-title--light" id="about-title">Built on Faith.<br><span class="text-cyan">Driven by Purpose.</span></h2>
+            <p>Castle Creative Solutions was founded on the belief that our work is an opportunity to serve God by serving others.</p>
+            <p>Our faith in Jesus Christ is at the heart of everything we do. We believe the talents we have been given are meant to be used with integrity, excellence, wisdom and purpose.</p>
+            <p>As a business built on faith, our goal is not simply to create better websites or smarter systems. It is to serve people well, build meaningful relationships and glorify God through the work we do.</p>
+          </div>
+          <div class="col-lg-6 reveal">
+            <figure class="scripture">
+              <svg class="scripture__rook" aria-hidden="true" focusable="false"><use href="#rook"></use></svg>
+              <blockquote class="scripture__text">
+                <p>&ldquo;For God is the King of all the earth; sing praises with a psalm!&rdquo;</p>
+              </blockquote>
+              <figcaption class="scripture__ref">Psalm 47:7 <span>(ESV)</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3 class="values-title reveal">Our Values</h3>
+        <ul class="values">
+          <li class="value reveal"><h4 class="value__name">Faith</h4><p>Keeping Christ at the center of our business.</p></li>
+          <li class="value reveal"><h4 class="value__name">Integrity</h4><p>Doing what is right, communicating honestly and honoring our commitments.</p></li>
+          <li class="value reveal"><h4 class="value__name">Excellence</h4><p>Approaching every project with care, purpose and attention to detail.</p></li>
+          <li class="value reveal"><h4 class="value__name">Stewardship</h4><p>Using our God-given talents and resources responsibly.</p></li>
+          <li class="value reveal"><h4 class="value__name">Service</h4><p>Putting people first and building solutions that create meaningful value.</p></li>
+          <li class="value reveal"><h4 class="value__name">Wisdom</h4><p>Making thoughtful decisions that serve the long-term interests of our clients.</p></li>
+        </ul>
+
+        <p class="foundation__close reveal">Founded on Christ. <span class="text-cyan">Built with Purpose.</span></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. FREQUENTLY ASKED QUESTIONS (Bootstrap accordion)
+         ========================================================= -->
+    <section class="section section--white" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title" id="faq-title">Let's Clear a Few Things Up.</h2>
+            <p class="mb-0">Have a question that isn't answered here? <a class="link-brand" href="#contact">Send us a message.</a></p>
+          </div>
+          <div class="col-lg-8 reveal">
+            <div class="accordion faq" id="faqAccordion">
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">What types of businesses do you work with?</button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">We work with small and growing businesses across a variety of industries, including restaurants, contractors, service businesses, retail businesses and professional services. Our solutions are tailored to the needs of each business.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Can you redesign my existing website?</button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Absolutely. We can assess your existing website and determine whether a redesign, redevelopment or targeted improvements would be the best approach.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Do I need to know anything about technology?</button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">No. We guide you through the process, explain your options and help you understand how to use your completed solution.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Can you automate parts of my business?</button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Yes. We help identify repetitive tasks and inefficient workflows that may benefit from automation, software integrations or custom digital systems.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Can you work with software I already use?</button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">In many cases, yes. We evaluate your existing software and available integrations to determine the most practical approach for your business.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">Do you offer ongoing support?</button>
+                </h3>
+                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Yes. Castle Care provides personalized ongoing maintenance, updates and technical support based on your website or custom digital solution.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">How much does a project cost?</button>
+                </h3>
+                <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Every business has different needs, so our projects are quoted individually. We start with a conversation to understand your goals, requirements and the best solution for your business.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">How do I get started?</button>
+                </h3>
+                <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Simply complete our inquiry form. We'll connect with you to learn more about your business and discuss how Castle Creative Solutions may be able to help.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">Do I have to share your Christian beliefs to work with you?</button>
+                </h3>
+                <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">No. Our faith guides the way we operate, but we welcome the opportunity to serve businesses and individuals from all backgrounds.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. CONTACT FORM (Formspree)
+         ========================================================= -->
+    <section class="section section--offwhite contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="row gy-5">
+          <div class="col-lg-5 reveal">
+            <p class="eyebrow">Let's Get to Work</p>
+            <h2 class="section-title" id="contact-title">Let's Build Something Better.</h2>
+            <p>Tell us about your business, what you're looking to improve and the challenges you're facing. Together, we'll explore what a smarter digital solution could look like for you.</p>
+            <ul class="contact-points">
+              <li><i class="bi bi-person-check" aria-hidden="true"></i> Personalized recommendations</li>
+              <li><i class="bi bi-bricks" aria-hidden="true"></i> Solutions built around your business</li>
+              <li><i class="bi bi-puzzle" aria-hidden="true"></i> No one-size-fits-all approach</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <div class="form-card">
+              <!-- =====================================================
+                   FORMSPREE SETUP — IMPORTANT
+                   Replace YOUR_FORM_ID below with your real Formspree
+                   form ID (e.g. https://formspree.io/f/abcdwxyz).
+                   Until you do, the form shows a configuration error
+                   instead of pretending to send. See README.
+                   ===================================================== -->
+              <form id="contactForm" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <!-- Email subject line for Formspree notifications -->
+                <input type="hidden" name="_subject" value="New inquiry from the Castle Creative Solutions website">
+                <!-- Honeypot field (free Formspree spam filter). Real visitors never see or fill this. -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="gotcha">Leave this field empty</label>
+                  <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="f-name" class="form-label">Full Name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" class="form-control" id="f-name" name="name" autocomplete="name" required>
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="f-business" class="form-label">Business Name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" class="form-control" id="f-business" name="business_name" autocomplete="organization" required>
+                    <div class="invalid-feedback">Please enter your business name.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="f-email" class="form-label">Email Address <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" class="form-control" id="f-email" name="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="f-phone" class="form-label">Phone Number <span class="opt">(optional)</span></label>
+                    <input type="tel" class="form-control" id="f-phone" name="phone" autocomplete="tel">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="f-website" class="form-label">Current Website <span class="opt">(optional)</span></label>
+                    <input type="url" class="form-control" id="f-website" name="website" placeholder="https://" autocomplete="url">
+                    <div class="invalid-feedback">Please enter a full web address, starting with https://</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="f-industry" class="form-label">Industry <span class="opt">(optional)</span></label>
+                    <select class="form-select" id="f-industry" name="industry">
+                      <option value="">Select an industry</option>
+                      <option>Restaurant or Food Service</option>
+                      <option>Contractor or Handyman</option>
+                      <option>Home Services</option>
+                      <option>Retail</option>
+                      <option>Health or Beauty</option>
+                      <option>Professional Services</option>
+                      <option>Events</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="f-service" class="form-label">What Can We Help You With? <span class="req" aria-hidden="true">*</span></label>
+                    <select class="form-select" id="f-service" name="service" required>
+                      <option value="">Select a service</option>
+                      <option>Digital Identity &amp; Rebranding</option>
+                      <option>Website Development</option>
+                      <option>Website Redesign</option>
+                      <option>Custom Business Solutions</option>
+                      <option>AI &amp; Automation</option>
+                      <option>Online Booking &amp; Scheduling</option>
+                      <option>Castle Care &amp; Ongoing Support</option>
+                      <option>Multiple Services</option>
+                      <option>Not Sure Yet</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose what we can help you with.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="f-message" class="form-label">Tell Us About Your Business <span class="req" aria-hidden="true">*</span></label>
+                    <textarea class="form-control" id="f-message" name="message" rows="5" placeholder="Tell us about your business, your goals and any challenges you'd like us to help solve." required></textarea>
+                    <div class="invalid-feedback">Please tell us a little about your business.</div>
+                  </div>
+                  <div class="col-12">
+                    <fieldset>
+                      <legend class="form-label">Preferred Contact Method</legend>
+                      <div class="choice-row">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="contact_method" id="cm-email" value="Email" checked>
+                          <label class="form-check-label" for="cm-email">Email</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="contact_method" id="cm-phone" value="Phone">
+                          <label class="form-check-label" for="cm-phone">Phone</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="contact_method" id="cm-either" value="Either">
+                          <label class="form-check-label" for="cm-either">Either</label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="f-consent" name="consent" value="Yes" required>
+                      <label class="form-check-label" for="f-consent">I agree to be contacted by Castle Creative Solutions regarding my inquiry. <span class="req" aria-hidden="true">*</span></label>
+                      <div class="invalid-feedback">Please confirm we may contact you about your inquiry.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <p class="privacy-note">The information you submit is used only to respond to your inquiry and is processed securely through Formspree, our form provider. <button type="button" class="link-button" data-bs-toggle="modal" data-bs-target="#privacyModal">Read our privacy information</button>.</p>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-cyan btn-lg w-100 submit-btn" id="submitBtn">Let's Get Started</button>
+                    <p class="req-note"><span aria-hidden="true">*</span> Required field</p>
+                  </div>
+                </div>
+
+                <!-- Accessible status message area (success / error) -->
+                <div id="formStatus" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       12. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-4">
+          <a href="#home" class="d-inline-block"><img src="assets/images/logo-light.svg" alt="Castle Creative Solutions" width="240" height="86" loading="lazy" class="site-footer__logo"></a>
+          <p class="site-footer__slogan">Save Time. <span>Cut Costs.</span> Make Profit.</p>
+          <p class="site-footer__faith">Founded on Christ. Built with Purpose.<br><span>Psalm 47:7</span></p>
+
+          <!-- SOCIAL MEDIA: icons stay hidden until you paste a real URL into href="" -->
+          <ul class="social-list" aria-label="Social media">
+            <li><a class="social-link" href="" target="_blank" rel="noopener" aria-label="Castle Creative Solutions on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="" target="_blank" rel="noopener" aria-label="Castle Creative Solutions on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="" target="_blank" rel="noopener" aria-label="Castle Creative Solutions on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h2 class="site-footer__heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#work">Our Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="site-footer__heading">Solutions</h2>
+          <ul class="footer-links">
+            <li><a href="#contact" data-service="Digital Identity &amp; Rebranding">Digital Identity</a></li>
+            <li><a href="#contact" data-service="Website Development">Web Solutions</a></li>
+            <li><a href="#contact" data-service="Custom Business Solutions">Custom Business Solutions</a></li>
+            <li><a href="#contact" data-service="AI &amp; Automation">AI &amp; Automation</a></li>
+            <li><a href="#contact" data-service="Castle Care &amp; Ongoing Support">Castle Care</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h2 class="site-footer__heading">Get Started</h2>
+          <a class="btn btn-cyan" href="#contact">Let's Talk</a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; <span id="year">2026</span> Castle Creative Solutions. All rights reserved.</p>
+        <p><button type="button" class="link-button link-button--light" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Information</button></p>
+        <!-- ESV copyright notice required by Crossway when quoting the ESV -->
+        <p class="site-footer__esv">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button (shown after scrolling) -->
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+  <!-- =========================================================
+       PRIVACY INFORMATION MODAL
+       Review this wording before publishing (see README).
+       ========================================================= -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="privacyModalTitle">Privacy Information</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>This website does not require an account and does not sell your personal information.</p>
+          <h3>Inquiry form</h3>
+          <p>When you submit our inquiry form, the information you provide (such as your name, business name, email address, optional phone number and website, and details about your business) is used only to respond to your inquiry and discuss how we may be able to help.</p>
+          <h3>Form processing</h3>
+          <p>Form submissions are processed by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>, a third-party form service, which delivers your message to us by email. Formspree's own privacy policy applies to how it handles that data.</p>
+          <h3>Third-party resources</h3>
+          <p>This site loads fonts from Google Fonts and styling resources from the jsDelivr content network. These services may receive standard technical information, such as your IP address, when the page loads.</p>
+          <h3>Your choices</h3>
+          <p>If you would like us to update or delete the information you sent through our inquiry form, reply to any email you receive from us and we will be glad to help.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-blue" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle (navbar collapse, accordion, modal) + site script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

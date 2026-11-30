@@ -1,0 +1,7 @@
+# Castle Creative Solutions — robots.txt
+# Allows all search engines to crawl the site.
+User-agent: *
+Allow: /
+
+# After publishing, uncomment and replace with your real domain if you add a sitemap:
+# Sitemap: https://www.YOUR-DOMAIN.com/sitemap.xml
